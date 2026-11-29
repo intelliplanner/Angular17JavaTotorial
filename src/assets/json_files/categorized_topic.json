@@ -5,9 +5,11 @@
   "AWS": [
     "AWS.pdf"
   ],
-  "GCP_GKE_Migration": [
-    "GCP_GKE_Migration.pdf"
+  "Angular": [
+    "Angular_Interview_Question.pdf",
+    "uploadedAngular-17  Mar-1st-2024.pdf"
   ],
+
   "Apache_Question": [
     "Apache_and_JBOSS_INTERVIEW_QUETIONS.pdf"
   ],
@@ -38,11 +40,12 @@
   "Exception_Handling": [
     "Exception_Handling.pdf"
   ],
-  "GCP_GKE_Migration": [
+  "GCP-GKE": [
     "GCP_GKE_Migration.pdf"
   ],
   "Hibernate": [
-    "Hibernate.pdf"
+    "Hibernate.pdf",
+    "Logger Hibernate.pdf"
   ],
   "Http_Error_Status": [
     "Http Error Status.pdf"
@@ -72,9 +75,6 @@
   "Kubernetes": [
     "Kubernetes.pdf"
   ],
-  "Logger_Hibernate": [
-    "Logger Hibernate.pdf"
-  ],
   "Maven_pom": [
     "Maven pom.pdf"
   ],
@@ -100,10 +100,7 @@
   "Youtube_Java_Important_Links": [
     "Youtube_Java_Important_Links.pdf"
   ],
-  "Angular": [
-    "Angular_Interview_Question.pdf",
-    "uploadedAngular-17  Mar-1st-2024.pdf"
-  ],
+
   "MongoDB": [
     "MongoDB_Schema_vs_Scaling_Explanation.pdf",
     "MongoDB_Sharing_Aggregation_QA.pdf"
