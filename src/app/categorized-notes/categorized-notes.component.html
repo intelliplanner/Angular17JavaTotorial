@@ -1,21 +1,48 @@
 <section class="interview-round">
   <div class="java-notes">
     <div class="controls">
-      <label for="notesSelect">Choose Java Notes: </label>
-      <select id="notesSelect" [(ngModel)]="selected">
-        <option *ngIf="!selected" value="" disabled>Select a file</option>
-
-        <optgroup *ngIf="recentFiles.length" label="Recent">
-          <option *ngFor="let f of recentFiles" [value]="f">{{ f }}</option>
-        </optgroup>
-
-        <!-- Category-wise groups -->
-        <ng-container *ngFor="let category of categories">
-          <optgroup [label]="category">
-            <option *ngFor="let f of filesByCategory[category]" [value]="f">{{ f }}</option>
-          </optgroup>
-        </ng-container>
-      </select>
+      <label for="notesSearch">Choose Java Notes: </label>
+      <div class="file-picker">
+        <input
+          id="notesSearch"
+          type="search"
+          [(ngModel)]="fileSearch"
+          [placeholder]="selected || 'Search file name'"
+          aria-label="Search file name"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-controls="notesOptions"
+          [attr.aria-expanded]="isDropdownOpen"
+          [attr.aria-activedescendant]="activeOptionId"
+          (ngModelChange)="onFileSearchChange()"
+          (focus)="openFileDropdown()"
+          (blur)="closeFileDropdown()"
+          (keydown)="handleFileSearchKeydown($event)"
+        />
+        <div *ngIf="isDropdownOpen" id="notesOptions" class="file-options" role="listbox">
+          <ng-container *ngFor="let option of filteredOptions; let i = index">
+            <div
+              *ngIf="i === 0 || filteredOptions[i - 1].group !== option.group"
+              class="file-option-group"
+            >
+              {{ option.group }}
+            </div>
+            <button
+              type="button"
+              role="option"
+              class="file-option"
+              [class.active]="i === activeOptionIndex"
+              [id]="'file-option-' + i"
+              [attr.aria-selected]="selected === option.file"
+              (pointerdown)="selectFileFromPointer($event, option.file)"
+              (click)="selectFile(option.file)"
+            >
+              {{ option.file }}
+            </button>
+          </ng-container>
+          <div *ngIf="!filteredOptions.length" class="file-options-empty">No matching files</div>
+        </div>
+      </div>
       <a href="https://intelliplanner.github.io/JavaExamples">Visit Java Examples</a>
       <button (click)="openSelected()" [disabled]="!selected">Open</button>
       <button (click)="togglePdfFullPage()" [disabled]="!currentUrl">

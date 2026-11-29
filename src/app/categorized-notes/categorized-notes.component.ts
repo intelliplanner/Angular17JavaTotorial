@@ -6,6 +6,11 @@ import { environment } from '../../environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { getAuthApiUrl } from '../auth-api-url';
 
+interface FileOption {
+  file: string;
+  group: string;
+}
+
 @Component({
   selector: 'app-categorized-notes',
   standalone: true,
@@ -17,6 +22,9 @@ export class CategorizedNotesComponent implements OnInit {
   selectedFile?: File;
   files: string[] = [];
   selected?: string;
+  fileSearch = '';
+  isDropdownOpen = false;
+  activeOptionIndex = -1;
   currentUrl?: SafeResourceUrl;
   isPdfFullPage = false;
   recentFiles: string[] = [];
@@ -102,6 +110,77 @@ export class CategorizedNotesComponent implements OnInit {
 
   get otherFiles(): string[] {
     return this.files.filter(f => !this.recentFiles.includes(f));
+  }
+
+  get filteredOptions(): FileOption[] {
+    const recent = this.filterFiles(this.recentFiles).map(file => ({ file, group: 'Recent' }));
+    const categorized = this.categories.flatMap(category =>
+      this.filterFiles(this.filesByCategory[category] || []).map(file => ({ file, group: category }))
+    );
+    return [...recent, ...categorized];
+  }
+
+  get activeOptionId(): string | null {
+    return this.isDropdownOpen && this.filteredOptions[this.activeOptionIndex]
+      ? `file-option-${this.activeOptionIndex}`
+      : null;
+  }
+
+  openFileDropdown(): void {
+    if (this.fileSearch === this.selected) this.fileSearch = '';
+    this.isDropdownOpen = true;
+    this.activeOptionIndex = -1;
+  }
+
+  closeFileDropdown(): void {
+    this.isDropdownOpen = false;
+  }
+
+  onFileSearchChange(): void {
+    this.isDropdownOpen = true;
+    this.activeOptionIndex = -1;
+  }
+
+  handleFileSearchKeydown(event: KeyboardEvent): void {
+    const optionCount = this.filteredOptions.length;
+    if (event.key === 'Escape') {
+      this.isDropdownOpen = false;
+    } else if (event.key === 'ArrowDown' && optionCount) {
+      event.preventDefault();
+      this.isDropdownOpen = true;
+      this.activeOptionIndex = Math.min(this.activeOptionIndex + 1, optionCount - 1);
+    } else if (event.key === 'ArrowUp' && optionCount) {
+      event.preventDefault();
+      this.isDropdownOpen = true;
+      this.activeOptionIndex = this.activeOptionIndex <= 0
+        ? optionCount - 1
+        : this.activeOptionIndex - 1;
+    } else if (event.key === 'Enter' && this.isDropdownOpen && optionCount) {
+      event.preventDefault();
+      const activeOption = this.filteredOptions[this.activeOptionIndex];
+      const exactMatch = this.filteredOptions.find(option =>
+        option.file.toLocaleLowerCase() === this.fileSearch.trim().toLocaleLowerCase()
+      );
+      if (activeOption) this.selectFile(activeOption.file);
+      else if (exactMatch) this.selectFile(exactMatch.file);
+    }
+  }
+
+  selectFile(file: string): void {
+    this.selected = file;
+    this.fileSearch = file;
+    this.isDropdownOpen = false;
+  }
+
+  selectFileFromPointer(event: PointerEvent, file: string): void {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    this.selectFile(file);
+  }
+
+  private filterFiles(files: string[]): string[] {
+    const query = this.fileSearch.trim().toLocaleLowerCase();
+    return files.filter(file => file.toLocaleLowerCase().includes(query));
   }
 
   onFileSelected(event: Event): void {
