@@ -31,6 +31,42 @@ describe('CategorizedNotesComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('filters the autocomplete options by filename without regard to case', () => {
+    component.categories = ['Core Java', 'Spring'];
+    component.filesByCategory = {
+      'Core Java': ['Collections.pdf', 'Threads.pdf'],
+      Spring: ['Spring Boot.pdf']
+    };
+    component.recentFiles = ['Threads.pdf'];
+    fixture.detectChanges();
+
+    const search = fixture.nativeElement.querySelector('#notesSearch') as HTMLInputElement;
+    search.focus();
+    search.value = 'spring';
+    search.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    const options = fixture.nativeElement.querySelectorAll('.file-option') as NodeListOf<HTMLButtonElement>;
+    expect(Array.from(options).map(option => option.textContent?.trim())).toEqual(['Spring Boot.pdf']);
+  });
+
+  it('selects an autocomplete option and closes the dropdown', () => {
+    component.categories = ['Core Java'];
+    component.filesByCategory = { 'Core Java': ['Collections.pdf'] };
+    fixture.detectChanges();
+
+    const search = fixture.nativeElement.querySelector('#notesSearch') as HTMLInputElement;
+    search.focus();
+    fixture.detectChanges();
+    const option = fixture.nativeElement.querySelector('.file-option') as HTMLButtonElement;
+    option.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, cancelable: true, button: 0 }));
+    fixture.detectChanges();
+
+    expect(component.selected).toBe('Collections.pdf');
+    expect(component.fileSearch).toBe('Collections.pdf');
+    expect(component.isDropdownOpen).toBeFalse();
+  });
+
   it('expands the selected PDF to the full page and closes the view', () => {
     component.togglePdfFullPage();
     fixture.detectChanges();
