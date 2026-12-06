@@ -50,3 +50,50 @@ input,select,textarea,button{max-width:100%}
 .google-signin-section .login-error{margin:14px 0 0}
 .google-signin-section .google-retry{display:block;margin:10px auto 0;padding:4px 8px;color:#267b6d;background:transparent;border:0;font-size:13px;font-weight:600}
 .google-signin-section .google-retry:hover{text-decoration:underline}
+
+app-categorized-notes .pdf-full-page-toolbar strong{flex:1 1 auto;min-width:0}
+app-categorized-notes .pdf-full-page-open{flex:0 0 auto;padding:7px 10px;border:1px solid #cbd9df;border-radius:4px;background:#fff;color:#234f67;font-size:.8rem;text-decoration:none;white-space:nowrap}
+app-categorized-notes .pdf-full-page-open:focus-visible{outline:3px solid #59a9d0;outline-offset:2px}
+app-categorized-notes .dialog{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:1000;background:linear-gradient(135deg,rgba(0,0,0,.6),rgba(0,0,0,.7));animation:categorizedNotesFadeIn .3s ease-out}
+app-categorized-notes .dialog-content{box-sizing:border-box;width:min(520px,calc(100vw - 32px));max-width:520px;max-height:calc(100dvh - 32px);overflow-y:auto;padding:25px 35px;border:2px solid #007bff;border-radius:12px;background:linear-gradient(135deg,#fff,#f0f8ff);box-shadow:0 6px 20px rgba(0,0,0,.25);animation:categorizedNotesSlideIn .3s ease-out}
+app-categorized-notes .dialog h3{margin:0 0 18px;color:#007bff;font-size:1.4rem;font-weight:700;text-align:center}
+app-categorized-notes .dialog input:not([type=file]),app-categorized-notes .dialog select{box-sizing:border-box;width:100%;margin:10px 0 18px;padding:10px;border:1px solid #ccc;border-radius:6px;transition:border-color .3s ease,box-shadow .3s ease}
+app-categorized-notes .dialog input:not([type=file]):focus,app-categorized-notes .dialog select:focus{border-color:#28a745;box-shadow:0 0 6px rgba(40,167,69,.4);outline:0}
+app-categorized-notes .dialog button{margin-right:12px;padding:10px 16px;border:0;border-radius:6px;cursor:pointer;font-weight:500;transition:transform .2s ease,background .3s ease}
+app-categorized-notes .dialog-actions{margin-top:20px;text-align:right}
+app-categorized-notes .dialog-actions button:first-child{background:linear-gradient(135deg,#007bff,#0056b3);color:#fff}
+app-categorized-notes .dialog-actions button:first-child:hover{transform:translateY(-2px);background:linear-gradient(135deg,#0056b3,#004080)}
+app-categorized-notes .dialog-actions button:last-child{background:linear-gradient(135deg,#ff6b6b,#c0392b);color:#fff}
+app-categorized-notes .dialog-actions button:last-child:hover{transform:translateY(-2px);background:linear-gradient(135deg,#c0392b,#8e2f2f)}
+@keyframes categorizedNotesFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes categorizedNotesSlideIn{from{transform:translateY(-25px);opacity:0}to{transform:translateY(0);opacity:1}}
+@media(max-width:600px){
+  app-categorized-notes .interview-round{padding:.75rem}
+  app-categorized-notes .java-notes{padding:.75rem;padding-bottom:0}
+  app-categorized-notes .java-notes .controls{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:stretch}
+  app-categorized-notes .controls>label,app-categorized-notes .controls>.file-picker,app-categorized-notes .controls>a,app-categorized-notes .controls>button:not(.file-option){width:100%}
+  app-categorized-notes .controls>a{padding:4px 0}
+  app-categorized-notes .controls button:not(.file-option){min-height:44px}
+  app-categorized-notes .pdf-frame{height:70vh;height:70dvh;min-height:360px;max-height:760px}
+  app-categorized-notes .pdf-full-page-toolbar{padding:6px 10px}
+  app-categorized-notes .dialog{align-items:flex-start;overflow-y:auto;padding:16px 0;box-sizing:border-box}
+  app-categorized-notes .dialog-content{padding:20px}
+  app-categorized-notes .dialog button{min-height:44px;margin:6px 6px 0 0}
+}
+
+@media(max-width:480px){
+  app-quiz-player .player-header{height:auto;min-height:64px;gap:8px;flex-wrap:wrap;padding:10px 12px}
+  app-quiz-player .brand-mark{font-size:1rem}
+  app-quiz-player .timer-pill{padding:8px 10px;font-size:.85rem}
+  app-quiz-player .player-layout{padding:0 10px}
+  app-quiz-player .question-panel{padding:16px}
+  app-quiz-player .question-panel h1{font-size:1.15rem;line-height:1.4;margin:20px 0}
+  app-quiz-player .question-meta{align-items:flex-start;flex-wrap:wrap;gap:8px}
+  app-quiz-player .question-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+  app-quiz-player .question-grid button{min-height:40px}
+  app-quiz-player .question-nav{padding:14px}
+  app-quiz-player .question-actions .btn{min-height:42px}
+  app-quiz-player .submit-dialog{padding:20px}
+  app-quiz-player .submit-dialog>div{align-items:stretch;flex-direction:column}
+  app-quiz-player .submit-dialog>div .btn{min-height:44px}
+}
