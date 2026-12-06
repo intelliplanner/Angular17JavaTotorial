@@ -37,13 +37,16 @@
 @media(max-width:991px){
   .hub-navbar{padding:0 16px}
   .navbar-inner{min-height:64px;flex-wrap:wrap}
-  .hub-toggler{display:block}
+  .hub-toggler{display:block;min-width:44px;min-height:44px}
   .hub-nav-collapse{flex-basis:100%;padding:0 0 15px}
-  .hub-nav-links{align-items:stretch;margin:8px 0 0}
+  .hub-nav-links{align-items:stretch;flex-direction:column;margin:8px 0 0}
   .hub-nav-links .nav-link{padding:9px 3px;text-align:left}
+  .hub-nav-links>a.nav-link{min-height:44px;display:flex;align-items:center}
   .settings-menu{width:100%}
   .hub-nav-links .settings-toggle{width:100%}
   .settings-dropdown{position:static;margin:2px 0 6px 12px;border:0;border-left:2px solid #dcebe8;border-radius:0;background:transparent;box-shadow:none}
   .settings-dropdown a{padding:9px 11px}
-  .hub-nav-actions{justify-content:flex-start;margin:8px 0 0}
+  .hub-nav-actions{justify-content:flex-start;flex-wrap:wrap;margin:8px 0 0}
+  .theme-toggle{width:44px;height:44px}
+  .hub-signin{min-height:44px}
 }

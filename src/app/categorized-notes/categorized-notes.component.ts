@@ -26,6 +26,7 @@ export class CategorizedNotesComponent implements OnInit {
   isDropdownOpen = false;
   activeOptionIndex = -1;
   currentUrl?: SafeResourceUrl;
+  currentPdfUrl?: string;
   isPdfFullPage = false;
   recentFiles: string[] = [];
   jsonFilePath: string = environment.apiUrl;
@@ -63,6 +64,7 @@ export class CategorizedNotesComponent implements OnInit {
           this.selected = this.filesByCategory[this.categories[0]][0];
           const url = this.downloadUrl;
           if (url) {
+            this.currentPdfUrl = url;
             this.currentUrl = this.sanitizer.bypassSecurityTrustResourceUrl(url);
             this.updateRecent(this.selected);
           }
@@ -195,6 +197,7 @@ export class CategorizedNotesComponent implements OnInit {
 
       // Create a preview URL for the selected file
       const url = URL.createObjectURL(file);
+      this.currentPdfUrl = url;
       this.currentUrl = this.sanitizer.bypassSecurityTrustResourceUrl(url);
 
     }
@@ -203,6 +206,7 @@ export class CategorizedNotesComponent implements OnInit {
   openSelected(): void {
     if (!this.selected) return;
     const url = this.downloadUrl || '';
+    this.currentPdfUrl = url;
     this.currentUrl = this.sanitizer.bypassSecurityTrustResourceUrl(url);
     this.updateRecent(this.selected);
 

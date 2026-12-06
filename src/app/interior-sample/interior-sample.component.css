@@ -1,3 +1,68 @@
 :host {
   display: block;
 }
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.vertical-nav {
+  flex: 0 0 250px;
+  width: 250px;
+}
+
+.content-area {
+  min-width: 0;
+}
+
+.content-area > .d-flex {
+  flex-wrap: wrap;
+}
+
+.content-area .pdf-viewer iframe {
+  display: block;
+  max-width: 100%;
+}
+
+@media (max-width: 700px) {
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .vertical-nav {
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: 0;
+    border-right: 0;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .vertical-nav .nav {
+    flex-direction: row !important;
+    flex-wrap: nowrap;
+    gap: 4px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding-bottom: 4px;
+  }
+
+  .vertical-nav .nav-item {
+    flex: 0 0 auto;
+  }
+
+  .content-area {
+    overflow: visible;
+    padding: 12px !important;
+  }
+
+  .content-area .form-select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .content-area .pdf-viewer iframe {
+    height: 70vh;
+    height: 70dvh;
+  }
+}

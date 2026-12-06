@@ -1,5 +1,8 @@
 .admin-panel {
-  width: 900px; 
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 900px;
+  min-width: 0;
   margin: 20px auto;
   padding: 20px;
   background: #ffffff;
@@ -83,6 +86,7 @@ button {
 }
 .answer-buttons {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
   margin-top: 10px;
 }
@@ -142,6 +146,17 @@ button {
 .remove-btn:hover {
   background: #c62828;
   transform: scale(1.05);
+}
+
+@media (max-width: 600px) {
+  .admin-panel {
+    padding: 14px;
+  }
+
+  .answer-header {
+    align-items: flex-start;
+    gap: 8px;
+  }
 }
 
 

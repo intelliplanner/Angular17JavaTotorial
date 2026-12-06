@@ -59,6 +59,13 @@
     <div class="pdf-viewer" [class.full-page]="isPdfFullPage" *ngIf="currentUrl">
       <div *ngIf="isPdfFullPage" class="pdf-full-page-toolbar">
         <strong>{{ (selectedFile?.name || selected)?.replace('.pdf', '') }}</strong>
+        <a
+          *ngIf="currentPdfUrl"
+          class="pdf-full-page-open"
+          [href]="currentPdfUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Open PDF in browser</a>
         <button type="button" class="pdf-full-page-close" (click)="closePdfFullPage()">Close full page</button>
       </div>
       <iframe class="pdf-frame" [src]="currentUrl" frameborder="0" scrolling="yes"
