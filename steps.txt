@@ -31,12 +31,12 @@ import { getAnalytics } from "firebase/analytics";
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyCiIZUqOyisT6YyyZUg5fUPc0i6WmoKKjw",
-  authDomain: "javatutorial-1c117.firebaseapp.com",
-  projectId: "javatutorial-1c117",
-  storageBucket: "javatutorial-1c117.firebasestorage.app",
-  messagingSenderId: "530387668707",
-  appId: "1:530387668707:web:6846abee51cc4f5c477fd6",
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: "",
   measurementId: "G-B87679KL1V"
 };
 
