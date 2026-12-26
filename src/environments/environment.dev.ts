@@ -5,16 +5,16 @@ export const environment = {
   enableFirebase: false,
   adminFirebaseConfig: {
     projectName: "JavaTutorial",
-    apiKey: "AIzaSyCiIZUqOyisT6YyyZUg5fUPc0i6WmoKKjw",
-    authDomain: "javatutorial-1c117.firebaseapp.com",
+    apiKey: "",
+    authDomain: "",
     projectId: "javatutorial-1c117",
-    storageBucket: "javatutorial-1c117.firebasestorage.app",
-    messagingSenderId: "530387668707",
-    appId: "1:530387668707:web:6846abee51cc4f5c477fd6",
-    measurementId: "G-B87679KL1V"
+    storageBucket: "",
+    messagingSenderId: "",
+    appId: "",
+    measurementId: ""
   },
   appVersion: '1.0.0',
   apiUrl: 'http://192.168.1.10:9090',
   authApiUrl: 'http://localhost:9090',
-  googleClientId: '1061518124608-cvv5gk26kq5hps6677h66dt0u7ndbt4q.apps.googleusercontent.com'
+  googleClientId: ''
 };
