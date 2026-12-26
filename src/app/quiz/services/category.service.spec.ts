@@ -14,7 +14,7 @@ describe('CategoryService', () => {
     originalProduction = environment.production;
     originalAuthApiUrl = environment.authApiUrl;
     environment.production = true;
-    environment.authApiUrl = '';
+    environment.authApiUrl = 'https://api.example.test';
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting()]
     });
@@ -28,7 +28,7 @@ describe('CategoryService', () => {
     environment.authApiUrl = originalAuthApiUrl;
   });
 
-  it('loads categories and subcategories from the shared topic file', () => {
+  it('loads categories and subcategories from the shared topic file in production', () => {
     let result: string[] = [];
 
     service.getCategories().subscribe(categories => result = categories[0].subCategories);

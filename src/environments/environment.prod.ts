@@ -4,17 +4,18 @@ export const environment = {
   settingsEnabled: false,
   enableFirebase: false,
   adminFirebaseConfig: {
-    projectName: "JavaTutorial",
-    apiKey: "",
-    authDomain: "",
-    projectId: "javatutorial-1c117",
-    storageBucket: "",
-    messagingSenderId: "",
-    appId: "",
-    measurementId: ""
+    projectName: '',
+    apiKey: '',
+    authDomain: '',
+    projectId: '',
+    storageBucket: '',
+    messagingSenderId: '',
+    appId: '',
+    measurementId: ''
   },
   appVersion: '1.0.0',
-  apiUrl: 'http://192.168.1.10:9090',
-  authApiUrl: 'http://localhost:9090',
+  apiUrl: 'https://intelliplanner.github.io/Angular17JavaTotorial/#/login',
+  authApiUrl: 'https://intelliplanner-google-auth.onrender.com',
+  learningApiUrl: 'http://localhost:8000',
   googleClientId: ''
 };

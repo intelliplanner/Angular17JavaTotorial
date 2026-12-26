@@ -51,7 +51,7 @@ describe('LoginComponent', () => {
     if (googleDescriptor) {
       Object.defineProperty(window, 'google', googleDescriptor);
     } else {
-      delete window.google;
+      Reflect.deleteProperty(window, 'google');
     }
   });
 
@@ -75,7 +75,7 @@ describe('LoginComponent', () => {
 
     expect(http.post).toHaveBeenCalledWith(
       jasmine.stringMatching(/\/auth\/login$/),
-      { username: 'test', password: 'test' },
+      { username: 'test', password: 'test', firebaseEnabled: false },
       { withCredentials: true }
     );
     expect(router.navigateByUrl).toHaveBeenCalledOnceWith('/home');

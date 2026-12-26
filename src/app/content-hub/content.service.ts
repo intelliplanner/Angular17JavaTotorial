@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { getAuthApiUrl } from '../auth-api-url';
+import { environment } from '../../environments/environment';
 import { InterviewQuestion, Tutorial } from './content.models';
 
 @Injectable({ providedIn: 'root' })
@@ -16,7 +17,9 @@ export class ContentService {
       if (!this.apiUrl) return this.getStaticTutorials();
       return this.http.get<Tutorial[]>(`${this.apiUrl}/api/admin/tutorials`, { withCredentials: true });
     }
-    if (!this.apiUrl) return this.getStaticTutorials().pipe(map(items => items.filter(item => item.published)));
+    if (environment.production || !this.apiUrl) {
+      return this.getStaticTutorials().pipe(map(items => items.filter(item => item.published)));
+    }
     return this.http.get<Tutorial[]>(`${this.apiUrl}/api/tutorials`);
   }
 
@@ -36,7 +39,9 @@ export class ContentService {
   }
 
   getQuestions(): Observable<InterviewQuestion[]> {
-    if (!this.apiUrl) return this.http.get<InterviewQuestion[]>('assets/data/questions-and-answers.json');
+    if (environment.production || !this.apiUrl) {
+      return this.http.get<InterviewQuestion[]>('assets/data/questions-and-answers.json');
+    }
     return this.http.get<InterviewQuestion[]>(`${this.apiUrl}/api/questions`);
   }
 

@@ -5,16 +5,64 @@ import { ContentService } from './content.service';
 import { ContentHubComponent } from './content-hub.component';
 import { InterviewQuestion, Tutorial } from './content.models';
 import { CategoryService } from '../quiz/services/category.service';
-import { DataService } from '../services/data.service';
-{
-          provide: CategoryService,
-          useValue: {
-            getCategories: () => of([{
-              name: 'Java',
-              subCategories: ['Basics', 'Collections']
-            }])
-          }
-        },
+
+describe('ContentHubComponent', () => {
+  let contentService: jasmine.SpyObj<ContentService>;
+  let adminRoute: boolean;
+
+  const tutorials: Tutorial[] = [{
+    id: 'tutorial-1',
+    title: 'Java Collections',
+    category: 'Java',
+    subCategory: 'Collections',
+    description: 'Learn maps and collections.',
+    content: 'Collections content',
+    difficulty: 'Beginner',
+    tags: ['maps'],
+    author: 'Tech Interview Hub',
+    createdAt: '2026-01-01T00:00:00.000Z',
+    updatedAt: '2026-01-01T00:00:00.000Z',
+    published: true
+  }];
+  const questions: InterviewQuestion[] = [{
+    id: 'question-1',
+    category: 'Java',
+    subCategory: 'Basics',
+    question: 'What is Java?',
+    answer: 'A programming language.',
+    difficulty: 'Beginner',
+    tags: [],
+    createdAt: '2026-01-01T00:00:00.000Z',
+    likeCount: 0,
+    dislikeCount: 0,
+    viewCount: 5
+  }];
+
+  beforeEach(async () => {
+    localStorage.clear();
+    adminRoute = false;
+    contentService = jasmine.createSpyObj<ContentService>(
+      'ContentService',
+      ['getTutorials', 'getQuestions']
+    );
+    contentService.getTutorials.and.returnValue(of(tutorials));
+    contentService.getQuestions.and.returnValue(of(questions));
+
+    const categoryService = jasmine.createSpyObj<CategoryService>(
+      'CategoryService',
+      ['getCategories']
+    );
+    categoryService.getCategories.and.returnValue(of([{
+      name: 'Java',
+      subCategories: ['Basics', 'Collections']
+    }]));
+
+    await TestBed.configureTestingModule({
+      imports: [ContentHubComponent],
+      providers: [
+        provideRouter([]),
+        { provide: ContentService, useValue: contentService },
+        { provide: CategoryService, useValue: categoryService },
         {
           provide: ActivatedRoute,
           useValue: {
@@ -38,10 +86,10 @@ import { DataService } from '../services/data.service';
     expect(contentService.getTutorials).toHaveBeenCalledWith(false);
     expect(fixture.nativeElement.textContent).toContain('Java Collections');
     expect(fixture.componentInstance.filteredQuestions.length).toBe(1);
-    fixture.componentInstance.changeView('questions');
+    fixture.componentInstance.view = 'questions';
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('Q-1');
-expect(fixture.nativeElement.textContent).not.toContain('tutorials.json');
+    expect(fixture.nativeElement.textContent).not.toContain('tutorials.json');
     expect(fixture.componentInstance.categories).toEqual(['Java']);
     expect(fixture.componentInstance.questionSubCategories).toEqual(['Basics', 'Collections']);
   });
@@ -57,19 +105,20 @@ expect(fixture.nativeElement.textContent).not.toContain('tutorials.json');
     expect(component.filteredTutorials.length).toBe(0);
   });
 
-  it('tracks saved questions and marks a question view once per browser', async () => {
-const fixture = TestBed.createComponent(ContentHubComponent);
+  it('tracks saved questions and marks a question view once per browser', () => {
+    const fixture = TestBed.createComponent(ContentHubComponent);
     fixture.detectChanges();
     const component = fixture.componentInstance;
+    const question = component.questions[0];
 
-    await component.toggleQuestionBookmark(questions[0].id);
-    expect(component.isQuestionBookmarked(questions[0].id)).toBeTrue();
-    await component.markQuestionViewed(questions[0]);
-    await component.markQuestionViewed(questions[0]);
-expect(questions[0].viewCount).toBe(6);
+    component.toggleQuestionBookmark(question.id);
+    expect(component.isQuestionBookmarked(question.id)).toBeTrue();
+    component.markQuestionViewed(question);
+    component.markQuestionViewed(question);
+    expect(question.viewCount).toBe(6);
   });
 
-  it('shows the tutorials.json count but not quiz file counts in the admin panel', async () => {
+  it('shows the tutorials.json count but not quiz file counts in the admin panel', () => {
     adminRoute = true;
     const fixture = TestBed.createComponent(ContentHubComponent);
     fixture.detectChanges();

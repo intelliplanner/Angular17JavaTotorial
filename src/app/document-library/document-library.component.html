@@ -1,0 +1,28 @@
+<main class="document-library-page">
+  <header class="document-library-header">
+    <a routerLink="/learning-chatbot" class="back-link">
+      <i class="fa-solid fa-arrow-left"></i> Learning assistant
+    </a>
+    <span class="eyebrow">LEARNING LIBRARY</span>
+    <h1>All learning documents</h1>
+    <p>Open any PDF used by the learning assistant.</p>
+  </header>
+
+  <p *ngIf="loading" class="library-status" role="status">Loading documents…</p>
+  <p *ngIf="errorMessage" class="library-error" role="alert">{{ errorMessage }}</p>
+  <p *ngIf="!loading && !errorMessage && documents.length === 0" class="library-status">
+    No PDF documents are available.
+  </p>
+
+  <section *ngIf="!loading && !errorMessage && documents.length > 0" class="document-list"
+    aria-label="Available learning documents">
+    <p class="document-count">{{ documents.length }} documents</p>
+    <article *ngFor="let document of documents" class="document-card">
+      <span class="document-icon" aria-hidden="true"><i class="fa-regular fa-file-pdf"></i></span>
+      <span class="document-name">{{ document.filename }}</span>
+      <a [href]="document.url" target="_blank" rel="noopener noreferrer" class="open-document">
+        Open PDF <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+      </a>
+    </article>
+  </section>
+</main>

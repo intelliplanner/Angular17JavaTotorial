@@ -15,7 +15,7 @@ describe('ContentService', () => {
     originalProduction = environment.production;
     originalAuthApiUrl = environment.authApiUrl;
     environment.production = true;
-    environment.authApiUrl = '';
+    environment.authApiUrl = 'https://api.example.test';
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting()]
     });
@@ -29,7 +29,7 @@ describe('ContentService', () => {
     environment.authApiUrl = originalAuthApiUrl;
   });
 
-  it('loads published tutorials from bundled JSON when no backend is configured', () => {
+  it('loads published tutorials from bundled JSON in production', () => {
     const tutorials: Tutorial[] = [
       { id: 'published', title: 'Published', published: true } as Tutorial,
       { id: 'draft', title: 'Draft', published: false } as Tutorial
@@ -43,7 +43,7 @@ describe('ContentService', () => {
     expect(result.map(item => item.id)).toEqual(['published']);
   });
 
-  it('loads bundled interview questions when no backend is configured', () => {
+  it('loads bundled interview questions in production', () => {
     const questions: InterviewQuestion[] = [];
 
     service.getQuestions().subscribe(items => questions.push(...items));
