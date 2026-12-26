@@ -1,0 +1,111 @@
+<main class="chatbot-page">
+
+  <section class="chat-shell" aria-label="Learning assistant chat">
+    <aside class="chat-sidebar">
+      <div class="sidebar-heading">
+        <div><span class="eyebrow">LEARNING ASSISTANT</span><h2>Study chat</h2></div>
+        <button type="button" class="new-chat-button" (click)="startNewChat()" [disabled]="isSending" aria-label="Start a new chat">
+          <i class="fa-solid fa-plus"></i>
+        </button>
+      </div>
+      <span class="field-label">FOCUS AREA</span>
+      <label class="sr-only" for="chat-category">Choose a focus area</label>
+      <select id="chat-category" class="category-select" [(ngModel)]="selectedCategory">
+        <option [ngValue]="null">All topics</option>
+        <option *ngFor="let category of categories" [ngValue]="category">{{ category }}</option>
+      </select>
+
+      <div class="topic-list">
+        <span class="field-label">WHAT I CAN HELP WITH</span>
+        <div *ngFor="let category of categories" class="topic-item">
+          <span class="topic-icon"><i class="fa-solid fa-book-open"></i></span>
+          <span>{{ category }}</span>
+        </div>
+      </div>
+
+      <div class="grounding-note">
+        <i class="fa-solid fa-shield-halved"></i>
+        <p>Answers are grounded in your learning documents.</p>
+      </div>
+      <a class="architecture-guide" routerLink="/documents">
+        <i class="fa-regular fa-file-pdf"></i>
+        <span>Browse all documents</span>
+      </a>
+      <a class="architecture-guide" href="assets/docs/Learning-Chatbot-Flow.md" target="_blank" rel="noopener noreferrer">
+        <i class="fa-solid fa-file-arrow-down"></i>
+        <span>Learning-Chatbot-Flow.md</span>
+      </a>
+      <a class="architecture-guide architecture-guide--formatted" href="assets/docs/Learning-Chatbot-Flow.html" target="_blank" rel="noopener noreferrer">
+        <i class="fa-solid fa-diagram-project"></i>
+        <span>View formatted guide</span>
+      </a>
+    </aside>
+
+    <section class="conversation">
+      <header class="conversation-header">
+        <div class="assistant-avatar"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div class="assistant-heading"><strong>Learning assistant</strong><span>Ask about your study material</span></div>
+        <span class="session-label"><i class="fa-solid fa-lock"></i> Private session</span>
+      </header>
+
+      <div #messagesPane class="messages-pane" aria-live="polite" aria-label="Conversation">
+        <article *ngFor="let message of messages" class="message-row" [class.user-message]="message.role === 'user'">
+          <div *ngIf="message.role === 'assistant'" class="message-avatar"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="message-content">
+            <span class="message-author">{{ message.role === 'assistant' ? 'Learning assistant' : 'You' }}</span>
+            <div class="message-bubble">{{ message.text }}</div>
+
+            <ng-container *ngIf="message.response as response">
+              <div *ngIf="response.notFound" class="answer-note">
+                <i class="fa-solid fa-circle-info"></i> I couldn’t find this in the available learning documents.
+              </div>
+              <div class="answer-meta">
+                <span><i class="fa-solid fa-bullseye"></i> Confidence {{ formatConfidence(response.confidence) }}</span>
+                <span *ngIf="response.category">{{ response.category }}</span>
+              </div>
+              <div *ngIf="response.relatedTopics.length" class="related-topics">
+                <span class="metadata-label">RELATED TOPICS</span>
+                <span *ngFor="let topic of response.relatedTopics" class="related-topic">{{ topic }}</span>
+              </div>
+              <div *ngIf="response.suggestedQuestions.length" class="suggestions">
+                <span class="metadata-label">KEEP LEARNING</span>
+                <button *ngFor="let suggestion of response.suggestedQuestions" type="button"
+                  (click)="askSuggestedQuestion(suggestion)" [disabled]="isSending">
+                  {{ suggestion }} <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </ng-container>
+          </div>
+        </article>
+
+        <div *ngIf="isSending" class="message-row typing-row" role="status">
+          <div class="message-avatar"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="typing-indicator"><span></span><span></span><span></span><span class="sr-only">Assistant is thinking</span></div>
+        </div>
+      </div>
+
+      <div *ngIf="messages.length === 1" class="starter-prompts" aria-label="Suggested questions">
+        <span>TRY ASKING</span>
+        <button *ngFor="let starter of starterQuestions" type="button" (click)="askSuggestedQuestion(starter)">
+          {{ starter }} <i class="fa-solid fa-arrow-up"></i>
+        </button>
+      </div>
+
+      <form class="composer" (ngSubmit)="sendQuestion()">
+        <label class="sr-only" for="chat-question">Your question</label>
+        <textarea id="chat-question" name="question" [(ngModel)]="question" rows="1" maxlength="4000"
+          placeholder="Ask a question about what you’re learning…" (keydown.enter)="onEnter($event)"
+          [disabled]="isSending"></textarea>
+        <div class="composer-footer">
+          <span><i class="fa-solid fa-wand-magic-sparkles"></i> Answers are based on available learning content</span>
+          <span class="send-controls">
+            <span class="character-count">{{ question.length }}/4000</span>
+            <button type="submit" class="send-button" [disabled]="isSending || !question.trim()" aria-label="Send message">
+              <i class="fa-solid" [ngClass]="isSending ? 'fa-spinner fa-spin' : 'fa-arrow-up'"></i>
+            </button>
+          </span>
+        </div>
+      </form>
+    </section>
+  </section>
+</main>

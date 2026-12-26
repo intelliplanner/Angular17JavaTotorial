@@ -93,12 +93,14 @@ describe('DataService', () => {
   it('uses Firestore directly when Firebase is enabled', fakeAsync(() => {
     environment.enableFirebase = true;
     environment.adminFirebaseConfig = {
+      projectName: 'Sample Project',
       apiKey: 'AIzaSyDUMMYTESTKEY1234567890123456789',
       authDomain: '',
       projectId: 'sample-project',
       storageBucket: '',
       messagingSenderId: '',
-      appId: 'sample-app'
+      appId: 'sample-app',
+      measurementId: ''
     };
     service.setFirebaseAuthToken('test-id-token');
     let result: unknown[] = [];
@@ -119,12 +121,14 @@ describe('DataService', () => {
   it('syncs JSON file snapshots to the Firestore jsonFiles collection', fakeAsync(() => {
     environment.enableFirebase = true;
     environment.adminFirebaseConfig = {
+      projectName: 'Sample Project',
       apiKey: 'AIzaSyDUMMYTESTKEY1234567890123456789',
       authDomain: '',
       projectId: 'sample-project',
       storageBucket: '',
       messagingSenderId: '',
-      appId: 'sample-app'
+      appId: 'sample-app',
+      measurementId: ''
     };
     let result: string | undefined;
 

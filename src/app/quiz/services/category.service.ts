@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { map, switchMap } from 'rxjs/operators';
 import { getAuthApiUrl } from '../../auth-api-url';
+import { environment } from '../../../environments/environment';
 import { DataRecord, DataService } from '../../services/data.service';
 import { QuizCategory } from '../models/category';
 
@@ -24,7 +25,9 @@ export class CategoryService {
         })
       );
     }
-    if (this.apiUrl) return this.http.get<QuizCategory[]>(`${this.apiUrl}/api/categories`, { withCredentials: true });
+    if (!environment.production && this.apiUrl) {
+      return this.http.get<QuizCategory[]>(`${this.apiUrl}/api/categories`, { withCredentials: true });
+    }
     return this.http.get<QuizCategory[]>('assets/data/topic_categories.json').pipe(
       map(categories => {
         this.validateCategories(categories);

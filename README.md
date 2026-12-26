@@ -12,6 +12,9 @@ A comprehensive web-based platform for Java learning and coding practice. This a
 - 🔧 **Multiple Java Versions** - Support for different Java compiler versions
 - 📖 **Interview Questions** - Prepare for technical interviews with curated questions
 - 🧭 **Tutorials & Interview Q&A** - Search lessons, filter by topic and difficulty, track reading progress, and save or share content
+- 🤖 **Learning Chatbot** - Ask study questions by topic and get document-grounded answers with related topics and follow-up suggestions
+- 📄 **Learning Documents** - Browse and open all PDF sources used by the learning chatbot from one page
+- 🧩 **RAG Architecture Guide** - Open the formatted end-to-end chatbot flow guide or its Markdown source from the chatbot page
 - 🛠️ **Admin Panel** - Create, edit, publish, and delete tutorials and interview answers with server-side admin authorization
 - ⚙️ **JSON Data Generator** - Run the Python dataset generator from the administrator Settings menu
 - 🎯 **Code Snippets** - Quick access to common code patterns and examples
@@ -45,6 +48,9 @@ A comprehensive web-based platform for Java learning and coding practice. This a
 flowchart TD
     User[Learner or administrator] --> UI[Angular application]
     UI -->|Browse and practice| Content[Bundled JSON data and learning features]
+    UI -->|Ask a learning question| Chat[Learning chatbot UI]
+    Chat -->|POST /chat via learningApiUrl| LearningAPI[Configured learning API]
+    LearningAPI -->|Answer and learning metadata| Chat
     UI -->|API requests when configured| API[Express API]
     API -->|Read or persist managed content| Source[src/assets/data JSON files]
     UI -->|Admin Settings: Generate JSON data| API
@@ -146,6 +152,15 @@ For local JSON authentication only, the starter accounts are `test` / `test` (le
 - YouTube links are restricted to `https://www.youtube.com/@Javatechie` and `https://www.youtube.com/@ApnaCollegeOfficial`. Learners browse those channels directly; the catalog does not embed or link to other videos. Bookmarks and completion progress are kept in browser local storage.
 - AI, Claude, Data Science, and Data Engineering paths are included alongside the original technology categories.
 
+### Learning Chatbot
+
+- Open `/learning-chatbot` to ask questions about Java, Spring Boot, Microservices, Design Patterns, or Database. Choose a focus area or leave it at **All topics**.
+- Questions are limited to 4,000 characters and are sent by the Angular `LearningChatbotService` to `POST /chat` at the URL configured by `learningApiUrl` in the active environment.
+- The UI displays the answer, not-found state, confidence, category, related topics, and suggested follow-up questions when returned. It does not display source filenames or page citations.
+- In the chatbot sidebar, **View formatted guide** opens the colorful end-to-end flow page in a new tab; **Learning-Chatbot-Flow.md** opens the Markdown source in a new tab.
+- Guide files: [Formatted HTML guide](src/assets/docs/Learning-Chatbot-Flow.html) · [Markdown guide](src/assets/docs/Learning-Chatbot-Flow.md).
+- The Angular client and response contract are present in this repository. The Python learning API's retrieval implementation is not; the RAG backend stages in the guides are a reference architecture and should be checked against the actual API service.
+
 The quiz bank includes AI, Claude, Data Science, and Data Engineering question files. Categories and subcategories for the quiz, tutorials, interview Q&A, and video learning are defined in `src/assets/data/topic_categories.json`; interview Q&A entries are stored in `src/assets/data/questions-and-answers.json`.
 
 ### Quiz Category Management
@@ -235,6 +250,7 @@ src/
 - `GET /api/questions` - List interview Q&A
 - `POST /api/questions` - Create an interview question (admin)
 - `PUT`, `DELETE /api/questions/:id` - Update or delete an interview question (admin)
+- `POST /chat` - Submit a learning question to the separately configured learning API (`learningApiUrl`)
 
 ## Contributing
 
